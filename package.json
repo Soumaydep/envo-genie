@@ -1,0 +1,26 @@
+{
+  "name": "envo-genie",
+  "version": "1.0.0",
+  "description": "Environment management tool for development teams",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm start",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "postinstall": "npm run install-all",
+    "heroku-postbuild": "npm run build"
+  },
+  "keywords": ["environment", "management", "monitoring", "devops"],
+  "author": "Environment Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+} 
