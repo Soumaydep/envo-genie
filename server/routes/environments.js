@@ -65,9 +65,9 @@ let bookings = [
     bookedBy: 'Sarah Johnson',
     team: 'Backend Team', 
     purpose: 'Database Migration',
-    startTime: new Date(Date.now() + 1 * 60 * 60 * 1000).toISOString(), // 1 hour from now
-    endTime: new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString(), // 8 hours from now
-    status: 'scheduled',
+    startTime: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago (now active)
+    endTime: new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString(), // 6 hours from now
+    status: 'active',
     contact: 'sarah.johnson@company.com',
     description: 'Migrating user table schema changes',
     priority: 'medium'
@@ -378,8 +378,10 @@ router.post('/', (req, res) => {
   environments.push(newEnvironment);
   
   // Emit real-time update
-  const io = req.app.get('io');
-  io.emit('environmentAdded', newEnvironment);
+  const io = req.app.locals.io;
+  if (io) {
+    io.emit('environmentAdded', newEnvironment);
+  }
   
   res.status(201).json(newEnvironment);
 });
@@ -394,8 +396,10 @@ router.put('/:id', (req, res) => {
   environments[envIndex] = { ...environments[envIndex], ...req.body };
   
   // Emit real-time update
-  const io = req.app.get('io');
-  io.emit('environmentUpdated', environments[envIndex]);
+  const io = req.app.locals.io;
+  if (io) {
+    io.emit('environmentUpdated', environments[envIndex]);
+  }
   
   res.json(environments[envIndex]);
 });
@@ -410,8 +414,10 @@ router.delete('/:id', (req, res) => {
   const deletedEnv = environments.splice(envIndex, 1)[0];
   
   // Emit real-time update
-  const io = req.app.get('io');
-  io.emit('environmentDeleted', deletedEnv.id);
+  const io = req.app.locals.io;
+  if (io) {
+    io.emit('environmentDeleted', deletedEnv.id);
+  }
   
   res.json({ message: 'Environment deleted successfully' });
 });

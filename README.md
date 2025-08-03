@@ -1,209 +1,282 @@
-# 🧞‍♂️ Envo-Genie
+# Envo-Genie - Environment Management Platform
 
-**Environment Management Tool for Development Teams**
-
-Envo-Genie is a comprehensive environment management dashboard that helps development teams monitor, manage, and deploy across multiple environments with real-time insights and automated workflows.
+<div align="center">
+  <h3>🚀 Production-Ready Environment Management & Dependency Monitoring Platform</h3>
+  <p>A comprehensive solution for managing development environments, monitoring dependencies, and ensuring security compliance.</p>
+  
+  ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+  ![License](https://img.shields.io/badge/license-MIT-green.svg)
+  ![Node](https://img.shields.io/badge/node-%3E%3D16.0.0-brightgreen.svg)
+  ![React](https://img.shields.io/badge/react-18.2.0-blue.svg)
+</div>
 
 ## ✨ Features
 
-### 🏠 Dashboard
-- **Environment Overview**: Real-time status of all environments
-- **Health Monitoring**: Visual health indicators and uptime statistics
-- **Quick Stats**: Environment counts, deployment metrics, and system status
-- **Live Updates**: Real-time updates via WebSocket connections
+### 🏗️ Environment Management
+- **Environment Provisioning**: Create and manage development/staging/production environments
+- **Environment Templates**: Reusable templates for consistent environment setup
+- **Environment Cloning**: Clone existing environments for testing and development
+- **Environment Monitoring**: Real-time health checks and performance monitoring
 
-### 🖥️ Environment Management
-- **Multi-Environment Support**: Production, Staging, Development environments
-- **Health Checks**: Automated and manual health monitoring
-- **Environment Configuration**: Easy setup and configuration management
-- **Status Tracking**: Real-time environment status and response times
+### 🔐 Dependency Management
+- **Service Dependency Tracking**: Monitor service dependencies and relationships
+- **Vulnerability Scanning**: Automated security vulnerability detection
+- **Dependency Updates**: Manage and approve dependency updates
+- **Impact Analysis**: Analyze the impact of changes across services
 
-### 📊 Monitoring & Alerts
-- **System Metrics**: CPU, Memory, Network, and Disk usage monitoring
-- **Performance Trends**: Historical performance data with interactive charts
-- **Alert Management**: Real-time alerts with severity levels and acknowledgment
-- **Custom Dashboards**: Tailored monitoring views for different environments
+### 📊 Analytics & Monitoring
+- **Real-time Dashboards**: Live monitoring of environment health and metrics
+- **Cost Management**: Track and optimize cloud resource costs
+- **Compliance Governance**: Ensure compliance with security policies
+- **Advanced Analytics**: Detailed reports and insights
 
-### 🚀 Deployment Management
-- **Deployment Tracking**: Complete deployment history and status
-- **One-Click Deployments**: Easy deployment initiation with form-based interface
-- **Rollback Support**: Quick rollback to previous deployments
-- **Deployment Analytics**: Statistics on deployment frequency and success rates
-
-### 🌙 Theme Support
-- **Dark/Light Mode**: Beautiful day and night themes with smooth transitions
-- **Auto Detection**: Automatically detects system preference on first visit
-- **Persistent Settings**: Remembers your theme choice across sessions
-- **Smooth Animations**: Elegant transitions between themes
+### 🚀 Deployment & Release
+- **Release Management**: Manage application releases across environments
+- **Deployment Automation**: Automated deployment pipelines
+- **Rollback Capabilities**: Quick rollback to previous versions
+- **Environment Booking**: Reserve environments for testing and development
 
 ## 🛠️ Technology Stack
 
 ### Backend
 - **Node.js** with Express.js framework
-- **Socket.IO** for real-time communication
-- **Winston** for logging
-- **Axios** for HTTP requests
-- **Node-cron** for scheduled tasks
+- **MySQL** database with Sequelize ORM
+- **Socket.IO** for real-time updates
+- **Security middleware** (Helmet, CORS, Rate limiting)
 
 ### Frontend
 - **React 18** with TypeScript
-- **Tailwind CSS** for styling
-- **Recharts** for data visualization
+- **Tailwind CSS** for modern UI design
+- **Socket.IO Client** for real-time updates
 - **React Router** for navigation
 - **React Hot Toast** for notifications
-- **Heroicons** for icons
+
+### Production Features
+- **Docker** containerization
+- **Production-grade error handling**
+- **Offline functionality**
+- **Automatic reconnection**
+- **Environment-based configuration**
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js (v16 or higher)
+- Node.js >= 16.0.0
+- MySQL >= 8.0
 - npm or yarn
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
-   cd AI_sampl
+   git clone https://github.com/yourusername/envo-genie.git
+   cd envo-genie
    ```
 
-2. **Install all dependencies**
+2. **Install dependencies**
    ```bash
+   npm install
    npm run install-all
    ```
 
-3. **Start the application**
+3. **Set up environment variables**
+   ```bash
+   cp server/.env.example server/.env
+   # Edit server/.env with your database credentials
+   ```
+
+4. **Set up the database**
+   ```bash
+   cd server
+   npm run db:setup
+   ```
+
+5. **Start the development servers**
    ```bash
    npm run dev
    ```
 
-This will start both the backend server (port 5000) and React frontend (port 3000) simultaneously.
-
-### URLs
+The application will be available at:
 - **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:5000
-- **Health Check**: http://localhost:5000/api/health
 
-## 📁 Project Structure
+## 🏗️ Project Structure
 
 ```
 envo-genie/
 ├── client/                 # React frontend application
-│   ├── public/
 │   ├── src/
-│   │   ├── components/     # Reusable React components
-│   │   ├── pages/          # Page components
-│   │   ├── contexts/       # React contexts (Socket.IO)
-│   │   └── ...
-│   ├── package.json
-│   └── tailwind.config.js
+│   │   ├── components/     # Reusable UI components
+│   │   ├── contexts/       # React contexts (Socket, Theme)
+│   │   ├── hooks/          # Custom React hooks
+│   │   ├── pages/          # Application pages
+│   │   ├── config/         # Configuration files
+│   │   └── App.tsx         # Main application component
+│   ├── public/             # Static assets
+│   └── package.json        # Frontend dependencies
 ├── server/                 # Node.js backend application
-│   ├── routes/             # API route handlers
-│   │   ├── environments.js
-│   │   ├── monitoring.js
-│   │   └── deployments.js
-│   ├── index.js           # Main server file
-│   └── package.json
-├── package.json           # Root package.json with scripts
-└── README.md
+│   ├── config/             # Database and production config
+│   ├── models/             # Sequelize database models
+│   ├── routes/             # Express route handlers
+│   ├── scripts/            # Database setup scripts
+│   └── index.js            # Main server file
+├── Dockerfile              # Docker container configuration
+├── railway.json            # Railway deployment configuration
+└── package.json            # Root package.json with scripts
 ```
-
-## 🔌 API Endpoints
-
-### Environments
-- `GET /api/environments` - Get all environments
-- `POST /api/environments` - Create new environment
-- `PUT /api/environments/:id` - Update environment
-- `DELETE /api/environments/:id` - Delete environment
-- `POST /api/environments/:id/health-check` - Run health check
-
-### Monitoring
-- `GET /api/monitoring/metrics` - Get current system metrics
-- `GET /api/monitoring/alerts` - Get all alerts
-- `GET /api/monitoring/trends/:id` - Get performance trends
-- `PUT /api/monitoring/alerts/:id/acknowledge` - Acknowledge alert
-
-### Deployments
-- `GET /api/deployments` - Get all deployments
-- `POST /api/deployments` - Create new deployment
-- `GET /api/deployments/:id` - Get deployment details
-- `POST /api/deployments/:id/rollback` - Rollback deployment
-
-## 🎯 Usage Guide
-
-### Adding a New Environment
-
-1. Navigate to the **Environments** page
-2. Click **"Add Environment"**
-3. Fill in the required details:
-   - **Name**: Environment identifier
-   - **Type**: production, staging, or development
-   - **URL**: Environment endpoint
-4. Click **"Add Environment"**
-
-### Running Health Checks
-
-1. Go to the **Environments** page
-2. Find your environment in the table
-3. Click the **Play** button in the Actions column
-4. Monitor the health status update in real-time
-
-### Creating a Deployment
-
-1. Navigate to the **Deployments** page
-2. Click **"New Deployment"**
-3. Fill in deployment details:
-   - **Environment**: Select target environment
-   - **Version**: Application version
-   - **Branch**: Git branch
-   - **Deployed By**: Your email
-   - **Description**: Optional deployment notes
-4. Click **"Deploy"**
-
-### Monitoring System Health
-
-1. Visit the **Monitoring** page
-2. View real-time metrics for CPU, Memory, and Network
-3. Check performance trends over time
-4. Review and acknowledge alerts as needed
 
 ## 🔧 Configuration
 
 ### Environment Variables
 
-Create a `.env` file in the `server/` directory:
+Create a `.env` file in the `server` directory:
 
 ```env
+# Server Configuration
+NODE_ENV=production
 PORT=5000
-NODE_ENV=development
+
+# Database Configuration
+DB_HOST=your-mysql-host
+DB_PORT=3306
+DB_NAME=envo_genie
+DB_USER=your-db-user
+DB_PASS=your-db-password
+
+# Security
+JWT_SECRET=your-super-secret-jwt-key
+
+# Client Configuration
+CLIENT_URL=https://your-domain.com
+
+# Logging
+LOG_LEVEL=info
 ```
 
-### Customization
+## 🚀 Deployment
 
-- **Tailwind Configuration**: Modify `client/tailwind.config.js`
-- **API Configuration**: Update server endpoints in `server/routes/`
-- **Real-time Features**: Configure Socket.IO settings in `server/index.js`
+### Option 1: Railway (Recommended)
+
+1. **Fork this repository** to your GitHub account
+
+2. **Connect to Railway**
+   - Visit [Railway.app](https://railway.app)
+   - Connect your GitHub account
+   - Deploy from your forked repository
+
+3. **Add MySQL Database**
+   - In Railway dashboard, click "New"
+   - Select "Database" → "MySQL"
+   - Railway will automatically provide connection details
+
+4. **Configure Environment Variables**
+   ```
+   NODE_ENV=production
+   DB_HOST=[Railway MySQL Host]
+   DB_PORT=3306
+   DB_NAME=railway
+   DB_USER=root
+   DB_PASS=[Railway MySQL Password]
+   JWT_SECRET=your-production-jwt-secret
+   CLIENT_URL=https://your-app.railway.app
+   ```
+
+5. **Deploy**
+   - Railway will automatically build and deploy your application
+   - Your app will be available at: `https://your-app.railway.app`
+
+### Option 2: Docker Deployment
+
+1. **Build the Docker image**
+   ```bash
+   docker build -t envo-genie .
+   ```
+
+2. **Run with Docker Compose**
+   ```bash
+   docker-compose up -d
+   ```
+
+### Option 3: Traditional Server
+
+1. **Build the application**
+   ```bash
+   npm run build
+   ```
+
+2. **Start the production server**
+   ```bash
+   npm start
+   ```
+
+## 📱 Features Showcase
+
+### Dependency Management Dashboard
+- Real-time service health monitoring
+- Vulnerability tracking and management
+- Dependency update approval workflow
+- Service impact analysis
+
+### Environment Provisioning
+- Template-based environment creation
+- Resource cost estimation
+- Automated provisioning workflows
+- Environment lifecycle management
+
+### Monitoring & Analytics
+- Real-time metrics dashboards
+- Historical performance data
+- Cost optimization recommendations
+- Compliance reporting
+
+## 🔒 Security Features
+
+- **Rate limiting** to prevent abuse
+- **Input validation** and sanitization
+- **Helmet.js** for security headers
+- **CORS** configuration
+- **Environment-based secrets** management
+- **Vulnerability scanning** for dependencies
+
+## 🌐 Offline Support
+
+The application works seamlessly offline with:
+- **Automatic reconnection** when connection is restored
+- **Offline indicators** to inform users of connection status
+- **Local caching** of essential data
+- **Graceful degradation** of real-time features
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 
-For issues and questions:
-1. Check the application logs in the terminal
-2. Verify all services are running on correct ports
-3. Ensure all dependencies are installed
-4. Check network connectivity between frontend and backend
+If you encounter any issues or have questions:
+
+1. **Check the Issues** section on GitHub
+2. **Create a new issue** with detailed information
+3. **Join our community** discussions
+
+## 🚀 Live Demo
+
+**Production URL**: [Your deployed URL here]
+
+**Demo Credentials**:
+- The application doesn't require authentication for demo purposes
+- All features are available for exploration
 
 ---
 
-**Built with ❤️ for Environment Teams** 
+<div align="center">
+  <p>Built with ❤️ for better environment management</p>
+  <p>⭐ Star this repository if you find it helpful!</p>
+</div> 
