@@ -7,7 +7,7 @@ const DependencyUpdate = require('./DependencyUpdate');
 const VulnerabilityScan = require('./VulnerabilityScan');
 
 // Define associations
-Service.hasMany(Dependency, { foreignKey: 'service_id', as: 'dependencies' });
+Service.hasMany(Dependency, { foreignKey: 'service_id', as: 'serviceDependencies' });
 Dependency.belongsTo(Service, { foreignKey: 'service_id', as: 'service' });
 
 Service.hasMany(DependencyUpdate, { foreignKey: 'service_id', as: 'updates' });

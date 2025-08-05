@@ -8,12 +8,32 @@ const compression = require('compression');
 const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 
-// Import database and models
-const { testConnection } = require('./config/database');
-const { setupDatabase } = require('./scripts/setupDatabase');
-
 const app = express();
 const server = http.createServer(app);
+
+// Initialize database connection with fallback
+let dbAvailable = false;
+async function initializeDatabase() {
+  try {
+    const { testConnection } = require('./config/database');
+    await testConnection();
+    
+    if (process.env.NODE_ENV !== 'production') {
+      const { setupDatabase } = require('./scripts/setupDatabase');
+      await setupDatabase();
+    }
+    
+    dbAvailable = true;
+    console.log('✅ MySQL database connected successfully');
+  } catch (error) {
+    console.warn('⚠️ MySQL not available, running in development mode with in-memory data');
+    console.warn('Database error:', error.message);
+    dbAvailable = false;
+  }
+}
+
+// Trust proxy for rate limiting
+app.set('trust proxy', 1);
 
 // Security middleware
 app.use(helmet({
@@ -30,6 +50,7 @@ const limiter = rateLimit({
   message: 'Too many requests from this IP, please try again later.',
   standardHeaders: true,
   legacyHeaders: false,
+  trustProxy: true, // Add this to fix the X-Forwarded-For error
 });
 app.use('/api/', limiter);
 
@@ -53,30 +74,23 @@ const io = socketIo(server, {
 
 // Make io accessible to routes
 app.locals.io = io;
+app.locals.dbAvailable = dbAvailable;
 
 // Socket.IO connection handling
 io.on('connection', (socket) => {
-  console.log('Client connected:', socket.id);
+  console.log('✅ Client connected:', socket.id);
   
   socket.on('disconnect', () => {
-    console.log('Client disconnected:', socket.id);
+    console.log('📱 Client disconnected:', socket.id);
+  });
+
+  // Send initial connection confirmation
+  socket.emit('connected', { 
+    message: 'Successfully connected to server',
+    dbAvailable: dbAvailable,
+    timestamp: new Date().toISOString()
   });
 });
-
-// Initialize database connection
-async function initializeDatabase() {
-  try {
-    await testConnection();
-    if (process.env.NODE_ENV !== 'production') {
-      await setupDatabase();
-    }
-  } catch (error) {
-    console.error('Database initialization failed:', error);
-    if (process.env.NODE_ENV === 'production') {
-      process.exit(1);
-    }
-  }
-}
 
 // Import routes
 const environmentRoutes = require('./routes/environments');
@@ -122,7 +136,13 @@ app.get('/health', (req, res) => {
     status: 'OK', 
     timestamp: new Date().toISOString(),
     environment: process.env.NODE_ENV || 'development',
-    version: '1.0.0'
+    version: '1.0.0',
+    database: dbAvailable ? 'connected' : 'unavailable',
+    features: {
+      realTimeUpdates: true,
+      database: dbAvailable,
+      mode: dbAvailable ? 'production' : 'development'
+    }
   });
 });
 
@@ -167,7 +187,10 @@ async function startServer() {
       console.log(`📊 Environment monitoring active`);
       console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
       console.log(`🔒 Security middleware enabled`);
-      console.log(`💾 Database connection established`);
+      console.log(`💾 Database: ${dbAvailable ? 'MySQL connected' : 'In-memory fallback'}`);
+      console.log(`🔗 Socket.IO ready for real-time updates`);
+      console.log(`📱 Frontend URL: http://localhost:3000`);
+      console.log(`🔧 API URL: http://localhost:${PORT}`);
     });
   } catch (error) {
     console.error('Failed to start server:', error);

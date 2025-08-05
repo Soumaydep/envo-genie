@@ -1,0 +1,29 @@
+# Railway Cloud Database Configuration Template
+# Copy this content to server/.env file after getting your Railway credentials
+
+# Replace these with your Railway MySQL connection details:
+DB_HOST=your-railway-mysql-host
+DB_PORT=3306
+DB_NAME=railway
+DB_USER=root
+DB_PASS=your-railway-mysql-password
+
+# Server Configuration
+PORT=5000
+NODE_ENV=development
+
+# Security (Change this in production!)
+JWT_SECRET=your-super-secret-jwt-key-change-in-production-2024
+
+# INSTRUCTIONS:
+# 1. Go to Railway dashboard → Your MySQL service → Variables tab
+# 2. Copy the values for MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE
+# 3. Replace the values above with your actual Railway credentials
+# 4. Save this as server/.env
+
+# Example of what Railway values typically look like:
+# DB_HOST=containers-us-west-1.railway.app
+# DB_PORT=6543
+# DB_NAME=railway  
+# DB_USER=root
+# DB_PASS=ABC123randompassword456DEF 
